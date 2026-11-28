@@ -1,0 +1,22 @@
+# setup-authentication tasks
+
+- [x] Implement approved email/password authentication flows and session lifecycle.
+- [x] Persist success, failure and blocked authentication security events without raw secrets.
+- [x] Add HTTP integration coverage against `naila_test` using test runtime credentials.
+- [x] Validate cookie, CSRF, CORS, rate-limit and session-revocation behavior.
+- [x] Execute session-security HTTP tests: concurrent refresh, replay, family revocation, ownership, revocation, logout-all and absolute expiry.
+- [x] Persist and verify session-operation security events.
+- [x] Add additive `auth_sessions.last_activity_at` migration with safe backfill.
+- [x] Apply the idle-session migration to `naila_db` and `naila_test` only.
+- [x] Execute idle-timeout and throttled activity-update integration coverage.
+- [x] Execute HTTP security coverage for cookies, CSRF, CORS, rate limiting, enumeration and production email restrictions.
+- [x] Verify security events contain neither passwords nor raw tokens.
+- [x] Verify account-enumeration response timing with a bounded constant-minimum floor.
+- [x] Reconcile final acceptance evidence and document deferred production email, Google OAuth and LINE integration.
+- [ ] Repository lint configuration is not present.
+- [ ] Full repository build remains blocked by deferred LIFF dependency availability.
+- [x] Execute account-lifecycle HTTP tests against `naila_test`: registration, verification, resend, recovery, reset, password change and no-membership authentication.
+- [x] Verify expired/reused verification and recovery tokens are rejected.
+- [x] Run API and database typecheck and authentication regression tests.
+- [ ] Resolve deferred LIFF build prerequisite outside this change.
+- [ ] Complete final architecture review before archive or merge.
