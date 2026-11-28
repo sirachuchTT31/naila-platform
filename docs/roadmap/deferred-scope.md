@@ -1,0 +1,2 @@
+# Deferred scope
+Infrastructure, production deployment, Web Portal (directory only), Platform Admin (later phase), Google OAuth, worker implementation, scheduler, queue/pg-boss, transactional outbox, automatic daily summary, post-summary realtime delivery, automated retries and scheduled reminders. Multiple groups, per-tenant rich menu and AI chatbot later. Preserve Blueprint requirements; no silent removal. Security & Observability full design pending, not permission to omit security.

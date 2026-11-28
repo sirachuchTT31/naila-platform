@@ -1,0 +1,2 @@
+# Baseline index
+Read only relevant domain in docs/architecture/ and ADR records. Product Blueprint is original. Latest explicit owner revisions override earlier conflicting implementation decisions; unresolved conflicts stop affected work. Active LIFF + Backoffice + NestJS API; PostgreSQL dynamic prefix/global tables; Prisma POC; Gmail/password web, LINE LIFF; private chatbot approval. No worker automation, portal, Google OAuth, infra. See adr/RECONCILIATION.md.

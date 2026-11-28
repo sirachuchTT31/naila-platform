@@ -1,0 +1,10 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Repository foundation placeholders and documentation"
+paths = [
+  '''^\.env\.example$''',
+  '''^docs/''',
+  '''^openspec/'''
+]

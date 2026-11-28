@@ -1,0 +1,13 @@
+version: "1.0"
+mode: configuration-only
+active_apps: [liff, backoffice, api]
+placeholder_apps: [portal, admin, worker]
+workflow:
+  canonical: openspec
+  pstack: validate-before-use
+  agent_count_default: 1
+  approval_required: [standard-feature, critical-change, architecture, schema, public-api, merge, deploy]
+notion:
+  sync: [task-start, session-end, important-blocker, status-change]
+  database_id: null
+  canonical_specs: false

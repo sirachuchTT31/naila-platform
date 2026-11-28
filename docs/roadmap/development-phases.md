@@ -1,0 +1,2 @@
+# Roadmap
+00 Knowledge reconciliation → 01 repository foundation → 02 agent setup → 03 engineering foundation → 04 design system review → 05 Dynamic Table Prefix/Prisma and LINE POCs → 06 core auth, org, employee, schedule, policy, balance, request, approval, LINE. POCs before dependent core implementation. No exact deferred delivery phase assumed. Commercial billing/demo/import/reports/admin later per Blueprint.

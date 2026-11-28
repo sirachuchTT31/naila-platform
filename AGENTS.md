@@ -1,0 +1,14 @@
+# NaiLa agent instructions
+- Read docs/PROJECT_MAP.md, docs/ARCHITECTURE_BASELINE.md and active task/checkpoint; load relevant scoped instructions and ADRs only.
+- Product requirements: docs/requirements/product-blueprint.md. Technical decisions: docs/architecture and docs/adr. Check reconciliation before affected work.
+- Use S/M/L classification; M/L require approved OpenSpec before implementation. S only non-behavior minor changes. Escalate uncertainty.
+- Never change approved architecture, public API, schema, security or business rules without review. Never implement deferred scope.
+- All business logic and authorization in NestJS. No frontend database access or duplicated business rules.
+- Tenant context verified server-side. Resolve dynamic identifiers exclusively via trusted registry/allowlist; parameterize values. No user-supplied table names.
+- Preserve atomic leave/ledger/audit operations; post-commit notifications only.
+- No secrets, real employee data, destructive reset, production deployment or main merge without authorization.
+- Use single agent, targeted search, relevant skills and affected tests; required merge/critical tests cannot be skipped.
+- OpenSpec tasks canonical; Notion sync start/end and important blockers/status only.
+- Report actual tests, changed files, blockers and next steps; never claim unrun tests passed.
+- Keep checkpoint for unfinished changes. Read docs/standards/token-efficiency.md.
+- If source or tool compatibility is missing, report blocker; do not invent or silently install alternatives.

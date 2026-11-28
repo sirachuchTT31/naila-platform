@@ -1,0 +1,2 @@
+# Workflow
+S: minor non-behavior fix, targeted tests and short report. M: proposal/design/spec/tasks, approval, implementation, tests, review. L: full relevant design, approval, security/concurrency/migration validation and independent review. OpenSpec canonical; PStack only after compatibility check. Notion tracks task ID, status, dependencies, change, blockers and session summary; sync start/end and meaningful changes. No duplicate tasks or technical specs. If MCP unavailable report unsynced status. Archive after review/merge approval.
