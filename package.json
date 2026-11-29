@@ -1,15 +1,33 @@
 {
   "name": "naila-platform",
   "private": true,
-  "packageManager": "pnpm@11.25.0",
+  "packageManager": "npm@11.9.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev --parallel",
     "lint": "turbo run lint",
     "test": "turbo run test",
-    "typecheck": "turbo run typecheck"
+    "typecheck": "turbo run typecheck",
+    "format": "prettier --check .",
+    "contracts:export": "npm run build --workspace=@naila/api && node scripts/export-openapi.cjs",
+    "api-client:generate": "orval --config orval.config.ts",
+    "api-client:check": "npm run contracts:export && npm run api-client:generate && git diff --exit-code -- packages/contracts/openapi.json packages/api-client/src"
   },
   "devDependencies": {
-    "turbo": "^2.5.0"
+    "@prisma/client": "6.19.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.3.3",
+    "orval": "^8.50.0",
+    "prettier": "3.10.1",
+    "prisma": "6.19.0",
+    "tsx": "^4.23.15",
+    "turbo": "^2.5.0",
+    "typescript": "5.8.2",
+    "typescript-eslint": "8.74.0",
+    "vitest": "^5.1.2"
   }
 }

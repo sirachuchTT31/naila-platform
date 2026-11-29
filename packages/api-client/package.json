@@ -1,0 +1,10 @@
+{
+  "name": "@naila/api-client",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/generated.ts",
+    "./model": "./src/model/index.ts"
+  },
+  "dependencies": {}
+}
