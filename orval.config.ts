@@ -7,8 +7,8 @@ export default defineConfig({
       target: "packages/api-client/src/generated.ts",
       client: "fetch",
       mode: "single",
-      baseUrl: "http://localhost:4000",
       schemas: "packages/api-client/src/model",
+      override: { mutator: { path: "packages/api-client/src/fetcher.ts", name: "apiFetcher" } },
     },
   },
 });

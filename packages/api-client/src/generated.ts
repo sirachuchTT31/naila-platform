@@ -7,15 +7,30 @@
 import type {
   AuthControllerLogin201,
   AuthControllerRefresh201,
+  CreateDepartmentDto,
+  CreateEmployeeDto,
+  CreateInvitationDto,
+  CreateOrganizationDto,
+  DepartmentControllerListParams,
+  DepartmentDto,
+  DepartmentPageDto,
   EmailDto,
+  EmployeeControllerListParams,
+  EmployeeDto,
+  EmployeePageDto,
+  InvitationDto,
   LoginDto,
   MeControllerMe200,
+  OrganizationSummaryDto,
   PasswordChangeDto,
   RegisterDto,
   ResetPasswordDto,
-  TokenDto
+  UpdateDepartmentDto,
+  UpdateEmployeeDto,
+  VerifyEmailDto
 } from './model';
 
+import { apiFetcher } from './fetcher';
 const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string | number | boolean | bigint | readonly string[] | undefined>)[]) => {
   const seen = new Set<string>();
   const layers: [string, string | readonly string[]][][] = [];
@@ -53,26 +68,19 @@ export const getHealthControllerHealthUrl = () => {
 
 
 
-  return `http://localhost:4000/health`
+  return `/health`
 }
 
-export const healthControllerHealth = async ( options?: RequestInit): Promise<healthControllerHealthResponse> => {
+export const healthControllerHealth = async ( options?: Parameters<typeof apiFetcher>[1]): Promise<healthControllerHealthResponse> => {
 
-  const res = await fetch(getHealthControllerHealthUrl(),
+  return apiFetcher<healthControllerHealthResponse>(getHealthControllerHealthUrl(),
   {
     ...options,
     method: 'GET'
 
 
   }
-)
-
-
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: healthControllerHealthResponse['data'] = body ? JSON.parse(body) : undefined
-  return { data, status: res.status, headers: res.headers } as healthControllerHealthResponse
-}
+);}
 
 
 
@@ -93,26 +101,19 @@ export const getAuthControllerRegisterUrl = () => {
 
 
 
-  return `http://localhost:4000/api/v1/auth/register`
+  return `/api/v1/auth/register`
 }
 
-export const authControllerRegister = async (registerDto: RegisterDto, options?: RequestInit): Promise<authControllerRegisterResponse> => {
+export const authControllerRegister = async (registerDto: RegisterDto, options?: Parameters<typeof apiFetcher>[1]): Promise<authControllerRegisterResponse> => {
 
-  const res = await fetch(getAuthControllerRegisterUrl(),
+  return apiFetcher<authControllerRegisterResponse>(getAuthControllerRegisterUrl(),
   {
     ...options,
     method: 'POST',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(registerDto)
   }
-)
-
-
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: authControllerRegisterResponse['data'] = body ? JSON.parse(body) : undefined
-  return { data, status: res.status, headers: res.headers } as authControllerRegisterResponse
-}
+);}
 
 
 
@@ -133,26 +134,19 @@ export const getAuthControllerLoginUrl = () => {
 
 
 
-  return `http://localhost:4000/api/v1/auth/login`
+  return `/api/v1/auth/login`
 }
 
-export const authControllerLogin = async (loginDto: LoginDto, options?: RequestInit): Promise<authControllerLoginResponse> => {
+export const authControllerLogin = async (loginDto: LoginDto, options?: Parameters<typeof apiFetcher>[1]): Promise<authControllerLoginResponse> => {
 
-  const res = await fetch(getAuthControllerLoginUrl(),
+  return apiFetcher<authControllerLoginResponse>(getAuthControllerLoginUrl(),
   {
     ...options,
     method: 'POST',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(loginDto)
   }
-)
-
-
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: authControllerLoginResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as authControllerLoginResponse
-}
+);}
 
 
 
@@ -173,26 +167,19 @@ export const getAuthControllerVerifyUrl = () => {
 
 
 
-  return `http://localhost:4000/api/v1/auth/email/verify`
+  return `/api/v1/auth/email/verify`
 }
 
-export const authControllerVerify = async (tokenDto: TokenDto, options?: RequestInit): Promise<authControllerVerifyResponse> => {
+export const authControllerVerify = async (verifyEmailDto: VerifyEmailDto, options?: Parameters<typeof apiFetcher>[1]): Promise<authControllerVerifyResponse> => {
 
-  const res = await fetch(getAuthControllerVerifyUrl(),
+  return apiFetcher<authControllerVerifyResponse>(getAuthControllerVerifyUrl(),
   {
     ...options,
     method: 'POST',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(tokenDto)
+    body: JSON.stringify(verifyEmailDto)
   }
-)
-
-
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: authControllerVerifyResponse['data'] = body ? JSON.parse(body) : undefined
-  return { data, status: res.status, headers: res.headers } as authControllerVerifyResponse
-}
+);}
 
 
 
@@ -213,26 +200,19 @@ export const getAuthControllerResendUrl = () => {
 
 
 
-  return `http://localhost:4000/api/v1/auth/email/resend`
+  return `/api/v1/auth/email/resend`
 }
 
-export const authControllerResend = async (emailDto: EmailDto, options?: RequestInit): Promise<authControllerResendResponse> => {
+export const authControllerResend = async (emailDto: EmailDto, options?: Parameters<typeof apiFetcher>[1]): Promise<authControllerResendResponse> => {
 
-  const res = await fetch(getAuthControllerResendUrl(),
+  return apiFetcher<authControllerResendResponse>(getAuthControllerResendUrl(),
   {
     ...options,
     method: 'POST',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(emailDto)
   }
-)
-
-
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: authControllerResendResponse['data'] = body ? JSON.parse(body) : undefined
-  return { data, status: res.status, headers: res.headers } as authControllerResendResponse
-}
+);}
 
 
 
@@ -253,26 +233,19 @@ export const getAuthControllerForgotUrl = () => {
 
 
 
-  return `http://localhost:4000/api/v1/auth/password/forgot`
+  return `/api/v1/auth/password/forgot`
 }
 
-export const authControllerForgot = async (emailDto: EmailDto, options?: RequestInit): Promise<authControllerForgotResponse> => {
+export const authControllerForgot = async (emailDto: EmailDto, options?: Parameters<typeof apiFetcher>[1]): Promise<authControllerForgotResponse> => {
 
-  const res = await fetch(getAuthControllerForgotUrl(),
+  return apiFetcher<authControllerForgotResponse>(getAuthControllerForgotUrl(),
   {
     ...options,
     method: 'POST',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(emailDto)
   }
-)
-
-
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: authControllerForgotResponse['data'] = body ? JSON.parse(body) : undefined
-  return { data, status: res.status, headers: res.headers } as authControllerForgotResponse
-}
+);}
 
 
 
@@ -293,26 +266,19 @@ export const getAuthControllerResetUrl = () => {
 
 
 
-  return `http://localhost:4000/api/v1/auth/password/reset`
+  return `/api/v1/auth/password/reset`
 }
 
-export const authControllerReset = async (resetPasswordDto: ResetPasswordDto, options?: RequestInit): Promise<authControllerResetResponse> => {
+export const authControllerReset = async (resetPasswordDto: ResetPasswordDto, options?: Parameters<typeof apiFetcher>[1]): Promise<authControllerResetResponse> => {
 
-  const res = await fetch(getAuthControllerResetUrl(),
+  return apiFetcher<authControllerResetResponse>(getAuthControllerResetUrl(),
   {
     ...options,
     method: 'POST',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(resetPasswordDto)
   }
-)
-
-
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: authControllerResetResponse['data'] = body ? JSON.parse(body) : undefined
-  return { data, status: res.status, headers: res.headers } as authControllerResetResponse
-}
+);}
 
 
 
@@ -333,26 +299,19 @@ export const getAuthControllerChangeUrl = () => {
 
 
 
-  return `http://localhost:4000/api/v1/auth/password/change`
+  return `/api/v1/auth/password/change`
 }
 
-export const authControllerChange = async (passwordChangeDto: PasswordChangeDto, options?: RequestInit): Promise<authControllerChangeResponse> => {
+export const authControllerChange = async (passwordChangeDto: PasswordChangeDto, options?: Parameters<typeof apiFetcher>[1]): Promise<authControllerChangeResponse> => {
 
-  const res = await fetch(getAuthControllerChangeUrl(),
+  return apiFetcher<authControllerChangeResponse>(getAuthControllerChangeUrl(),
   {
     ...options,
     method: 'POST',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(passwordChangeDto)
   }
-)
-
-
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: authControllerChangeResponse['data'] = body ? JSON.parse(body) : undefined
-  return { data, status: res.status, headers: res.headers } as authControllerChangeResponse
-}
+);}
 
 
 
@@ -373,26 +332,19 @@ export const getAuthControllerRefreshUrl = () => {
 
 
 
-  return `http://localhost:4000/api/v1/auth/refresh`
+  return `/api/v1/auth/refresh`
 }
 
-export const authControllerRefresh = async ( options?: RequestInit): Promise<authControllerRefreshResponse> => {
+export const authControllerRefresh = async ( options?: Parameters<typeof apiFetcher>[1]): Promise<authControllerRefreshResponse> => {
 
-  const res = await fetch(getAuthControllerRefreshUrl(),
+  return apiFetcher<authControllerRefreshResponse>(getAuthControllerRefreshUrl(),
   {
     ...options,
     method: 'POST'
 
 
   }
-)
-
-
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: authControllerRefreshResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as authControllerRefreshResponse
-}
+);}
 
 
 
@@ -413,26 +365,19 @@ export const getAuthControllerLogoutUrl = () => {
 
 
 
-  return `http://localhost:4000/api/v1/auth/logout`
+  return `/api/v1/auth/logout`
 }
 
-export const authControllerLogout = async ( options?: RequestInit): Promise<authControllerLogoutResponse> => {
+export const authControllerLogout = async ( options?: Parameters<typeof apiFetcher>[1]): Promise<authControllerLogoutResponse> => {
 
-  const res = await fetch(getAuthControllerLogoutUrl(),
+  return apiFetcher<authControllerLogoutResponse>(getAuthControllerLogoutUrl(),
   {
     ...options,
     method: 'POST'
 
 
   }
-)
-
-
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: authControllerLogoutResponse['data'] = body ? JSON.parse(body) : undefined
-  return { data, status: res.status, headers: res.headers } as authControllerLogoutResponse
-}
+);}
 
 
 
@@ -453,26 +398,19 @@ export const getAuthControllerLogoutAllUrl = () => {
 
 
 
-  return `http://localhost:4000/api/v1/auth/logout-all`
+  return `/api/v1/auth/logout-all`
 }
 
-export const authControllerLogoutAll = async ( options?: RequestInit): Promise<authControllerLogoutAllResponse> => {
+export const authControllerLogoutAll = async ( options?: Parameters<typeof apiFetcher>[1]): Promise<authControllerLogoutAllResponse> => {
 
-  const res = await fetch(getAuthControllerLogoutAllUrl(),
+  return apiFetcher<authControllerLogoutAllResponse>(getAuthControllerLogoutAllUrl(),
   {
     ...options,
     method: 'POST'
 
 
   }
-)
-
-
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: authControllerLogoutAllResponse['data'] = body ? JSON.parse(body) : undefined
-  return { data, status: res.status, headers: res.headers } as authControllerLogoutAllResponse
-}
+);}
 
 
 
@@ -493,26 +431,19 @@ export const getAuthControllerSessionsUrl = () => {
 
 
 
-  return `http://localhost:4000/api/v1/auth/sessions`
+  return `/api/v1/auth/sessions`
 }
 
-export const authControllerSessions = async ( options?: RequestInit): Promise<authControllerSessionsResponse> => {
+export const authControllerSessions = async ( options?: Parameters<typeof apiFetcher>[1]): Promise<authControllerSessionsResponse> => {
 
-  const res = await fetch(getAuthControllerSessionsUrl(),
+  return apiFetcher<authControllerSessionsResponse>(getAuthControllerSessionsUrl(),
   {
     ...options,
     method: 'GET'
 
 
   }
-)
-
-
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: authControllerSessionsResponse['data'] = body ? JSON.parse(body) : undefined
-  return { data, status: res.status, headers: res.headers } as authControllerSessionsResponse
-}
+);}
 
 
 
@@ -533,26 +464,19 @@ export const getAuthControllerRevokeUrl = (sessionId: string,) => {
 
 
 
-  return `http://localhost:4000/api/v1/auth/sessions/${sessionId}`
+  return `/api/v1/auth/sessions/${sessionId}`
 }
 
-export const authControllerRevoke = async (sessionId: string, options?: RequestInit): Promise<authControllerRevokeResponse> => {
+export const authControllerRevoke = async (sessionId: string, options?: Parameters<typeof apiFetcher>[1]): Promise<authControllerRevokeResponse> => {
 
-  const res = await fetch(getAuthControllerRevokeUrl(sessionId),
+  return apiFetcher<authControllerRevokeResponse>(getAuthControllerRevokeUrl(sessionId),
   {
     ...options,
     method: 'DELETE'
 
 
   }
-)
-
-
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: authControllerRevokeResponse['data'] = body ? JSON.parse(body) : undefined
-  return { data, status: res.status, headers: res.headers } as authControllerRevokeResponse
-}
+);}
 
 
 
@@ -573,23 +497,614 @@ export const getMeControllerMeUrl = () => {
 
 
 
-  return `http://localhost:4000/api/v1/me`
+  return `/api/v1/me`
 }
 
-export const meControllerMe = async ( options?: RequestInit): Promise<meControllerMeResponse> => {
+export const meControllerMe = async ( options?: Parameters<typeof apiFetcher>[1]): Promise<meControllerMeResponse> => {
 
-  const res = await fetch(getMeControllerMeUrl(),
+  return apiFetcher<meControllerMeResponse>(getMeControllerMeUrl(),
   {
     ...options,
     method: 'GET'
 
 
   }
-)
+);}
 
 
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: meControllerMeResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as meControllerMeResponse
+export type organizationControllerCreateResponse201 = {
+  data: OrganizationSummaryDto
+  status: 201
 }
+
+export type organizationControllerCreateResponseSuccess = (organizationControllerCreateResponse201) & {
+  headers: Headers;
+};
+;
+
+export type organizationControllerCreateResponse = (organizationControllerCreateResponseSuccess)
+
+export const getOrganizationControllerCreateUrl = () => {
+
+
+
+
+  return `/api/v1/organizations`
+}
+
+export const organizationControllerCreate = async (createOrganizationDto: CreateOrganizationDto, options?: Parameters<typeof apiFetcher>[1]): Promise<organizationControllerCreateResponse> => {
+
+  return apiFetcher<organizationControllerCreateResponse>(getOrganizationControllerCreateUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(createOrganizationDto)
+  }
+);}
+
+
+
+export type organizationControllerListResponse200 = {
+  data: OrganizationSummaryDto[]
+  status: 200
+}
+
+export type organizationControllerListResponseSuccess = (organizationControllerListResponse200) & {
+  headers: Headers;
+};
+;
+
+export type organizationControllerListResponse = (organizationControllerListResponseSuccess)
+
+export const getOrganizationControllerListUrl = () => {
+
+
+
+
+  return `/api/v1/organizations`
+}
+
+export const organizationControllerList = async ( options?: Parameters<typeof apiFetcher>[1]): Promise<organizationControllerListResponse> => {
+
+  return apiFetcher<organizationControllerListResponse>(getOrganizationControllerListUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type organizationControllerDetailResponse200 = {
+  data: OrganizationSummaryDto
+  status: 200
+}
+
+export type organizationControllerDetailResponseSuccess = (organizationControllerDetailResponse200) & {
+  headers: Headers;
+};
+;
+
+export type organizationControllerDetailResponse = (organizationControllerDetailResponseSuccess)
+
+export const getOrganizationControllerDetailUrl = (organizationId: string,) => {
+
+
+
+
+  return `/api/v1/organizations/${organizationId}`
+}
+
+export const organizationControllerDetail = async (organizationId: string, options?: Parameters<typeof apiFetcher>[1]): Promise<organizationControllerDetailResponse> => {
+
+  return apiFetcher<organizationControllerDetailResponse>(getOrganizationControllerDetailUrl(organizationId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type departmentControllerListResponse200 = {
+  data: DepartmentPageDto
+  status: 200
+}
+
+export type departmentControllerListResponseSuccess = (departmentControllerListResponse200) & {
+  headers: Headers;
+};
+;
+
+export type departmentControllerListResponse = (departmentControllerListResponseSuccess)
+
+export const getDepartmentControllerListUrl = (organizationId: string,
+    params?: DepartmentControllerListParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/organizations/${organizationId}/departments?${stringifiedParams}` : `/api/v1/organizations/${organizationId}/departments`
+}
+
+export const departmentControllerList = async (organizationId: string,
+    params?: DepartmentControllerListParams, options?: Parameters<typeof apiFetcher>[1]): Promise<departmentControllerListResponse> => {
+
+  return apiFetcher<departmentControllerListResponse>(getDepartmentControllerListUrl(organizationId,params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type departmentControllerCreateResponse201 = {
+  data: DepartmentDto
+  status: 201
+}
+
+export type departmentControllerCreateResponseSuccess = (departmentControllerCreateResponse201) & {
+  headers: Headers;
+};
+;
+
+export type departmentControllerCreateResponse = (departmentControllerCreateResponseSuccess)
+
+export const getDepartmentControllerCreateUrl = (organizationId: string,) => {
+
+
+
+
+  return `/api/v1/organizations/${organizationId}/departments`
+}
+
+export const departmentControllerCreate = async (organizationId: string,
+    createDepartmentDto: CreateDepartmentDto, options?: Parameters<typeof apiFetcher>[1]): Promise<departmentControllerCreateResponse> => {
+
+  return apiFetcher<departmentControllerCreateResponse>(getDepartmentControllerCreateUrl(organizationId),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(createDepartmentDto)
+  }
+);}
+
+
+
+export type departmentControllerDetailResponse200 = {
+  data: DepartmentDto
+  status: 200
+}
+
+export type departmentControllerDetailResponseSuccess = (departmentControllerDetailResponse200) & {
+  headers: Headers;
+};
+;
+
+export type departmentControllerDetailResponse = (departmentControllerDetailResponseSuccess)
+
+export const getDepartmentControllerDetailUrl = (organizationId: string,
+    departmentId: string,) => {
+
+
+
+
+  return `/api/v1/organizations/${organizationId}/departments/${departmentId}`
+}
+
+export const departmentControllerDetail = async (organizationId: string,
+    departmentId: string, options?: Parameters<typeof apiFetcher>[1]): Promise<departmentControllerDetailResponse> => {
+
+  return apiFetcher<departmentControllerDetailResponse>(getDepartmentControllerDetailUrl(organizationId,departmentId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type departmentControllerUpdateResponse200 = {
+  data: DepartmentDto
+  status: 200
+}
+
+export type departmentControllerUpdateResponseSuccess = (departmentControllerUpdateResponse200) & {
+  headers: Headers;
+};
+;
+
+export type departmentControllerUpdateResponse = (departmentControllerUpdateResponseSuccess)
+
+export const getDepartmentControllerUpdateUrl = (organizationId: string,
+    departmentId: string,) => {
+
+
+
+
+  return `/api/v1/organizations/${organizationId}/departments/${departmentId}`
+}
+
+export const departmentControllerUpdate = async (organizationId: string,
+    departmentId: string,
+    updateDepartmentDto: UpdateDepartmentDto, options?: Parameters<typeof apiFetcher>[1]): Promise<departmentControllerUpdateResponse> => {
+
+  return apiFetcher<departmentControllerUpdateResponse>(getDepartmentControllerUpdateUrl(organizationId,departmentId),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(updateDepartmentDto)
+  }
+);}
+
+
+
+export type employeeControllerListResponse200 = {
+  data: EmployeePageDto
+  status: 200
+}
+
+export type employeeControllerListResponseSuccess = (employeeControllerListResponse200) & {
+  headers: Headers;
+};
+;
+
+export type employeeControllerListResponse = (employeeControllerListResponseSuccess)
+
+export const getEmployeeControllerListUrl = (organizationId: string,
+    params?: EmployeeControllerListParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/organizations/${organizationId}/employees?${stringifiedParams}` : `/api/v1/organizations/${organizationId}/employees`
+}
+
+export const employeeControllerList = async (organizationId: string,
+    params?: EmployeeControllerListParams, options?: Parameters<typeof apiFetcher>[1]): Promise<employeeControllerListResponse> => {
+
+  return apiFetcher<employeeControllerListResponse>(getEmployeeControllerListUrl(organizationId,params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type employeeControllerCreateResponse201 = {
+  data: EmployeeDto
+  status: 201
+}
+
+export type employeeControllerCreateResponseSuccess = (employeeControllerCreateResponse201) & {
+  headers: Headers;
+};
+;
+
+export type employeeControllerCreateResponse = (employeeControllerCreateResponseSuccess)
+
+export const getEmployeeControllerCreateUrl = (organizationId: string,) => {
+
+
+
+
+  return `/api/v1/organizations/${organizationId}/employees`
+}
+
+export const employeeControllerCreate = async (organizationId: string,
+    createEmployeeDto: CreateEmployeeDto, options?: Parameters<typeof apiFetcher>[1]): Promise<employeeControllerCreateResponse> => {
+
+  return apiFetcher<employeeControllerCreateResponse>(getEmployeeControllerCreateUrl(organizationId),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(createEmployeeDto)
+  }
+);}
+
+
+
+export type employeeControllerDetailResponse200 = {
+  data: EmployeeDto
+  status: 200
+}
+
+export type employeeControllerDetailResponseSuccess = (employeeControllerDetailResponse200) & {
+  headers: Headers;
+};
+;
+
+export type employeeControllerDetailResponse = (employeeControllerDetailResponseSuccess)
+
+export const getEmployeeControllerDetailUrl = (organizationId: string,
+    employeeId: string,) => {
+
+
+
+
+  return `/api/v1/organizations/${organizationId}/employees/${employeeId}`
+}
+
+export const employeeControllerDetail = async (organizationId: string,
+    employeeId: string, options?: Parameters<typeof apiFetcher>[1]): Promise<employeeControllerDetailResponse> => {
+
+  return apiFetcher<employeeControllerDetailResponse>(getEmployeeControllerDetailUrl(organizationId,employeeId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type employeeControllerUpdateResponse200 = {
+  data: EmployeeDto
+  status: 200
+}
+
+export type employeeControllerUpdateResponseSuccess = (employeeControllerUpdateResponse200) & {
+  headers: Headers;
+};
+;
+
+export type employeeControllerUpdateResponse = (employeeControllerUpdateResponseSuccess)
+
+export const getEmployeeControllerUpdateUrl = (organizationId: string,
+    employeeId: string,) => {
+
+
+
+
+  return `/api/v1/organizations/${organizationId}/employees/${employeeId}`
+}
+
+export const employeeControllerUpdate = async (organizationId: string,
+    employeeId: string,
+    updateEmployeeDto: UpdateEmployeeDto, options?: Parameters<typeof apiFetcher>[1]): Promise<employeeControllerUpdateResponse> => {
+
+  return apiFetcher<employeeControllerUpdateResponse>(getEmployeeControllerUpdateUrl(organizationId,employeeId),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(updateEmployeeDto)
+  }
+);}
+
+
+
+export type invitationControllerCreateResponse201 = {
+  data: InvitationDto
+  status: 201
+}
+
+export type invitationControllerCreateResponseSuccess = (invitationControllerCreateResponse201) & {
+  headers: Headers;
+};
+;
+
+export type invitationControllerCreateResponse = (invitationControllerCreateResponseSuccess)
+
+export const getInvitationControllerCreateUrl = (organizationId: string,) => {
+
+
+
+
+  return `/api/v1/organizations/${organizationId}/employee-invitations`
+}
+
+export const invitationControllerCreate = async (organizationId: string,
+    createInvitationDto: CreateInvitationDto, options?: Parameters<typeof apiFetcher>[1]): Promise<invitationControllerCreateResponse> => {
+
+  return apiFetcher<invitationControllerCreateResponse>(getInvitationControllerCreateUrl(organizationId),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(createInvitationDto)
+  }
+);}
+
+
+
+export type invitationControllerRegenerateResponse201 = {
+  data: void
+  status: 201
+}
+
+export type invitationControllerRegenerateResponseSuccess = (invitationControllerRegenerateResponse201) & {
+  headers: Headers;
+};
+;
+
+export type invitationControllerRegenerateResponse = (invitationControllerRegenerateResponseSuccess)
+
+export const getInvitationControllerRegenerateUrl = (organizationId: string,
+    employeeId: string,) => {
+
+
+
+
+  return `/api/v1/organizations/${organizationId}/employee-invitations/${employeeId}/regenerate`
+}
+
+export const invitationControllerRegenerate = async (organizationId: string,
+    employeeId: string, options?: Parameters<typeof apiFetcher>[1]): Promise<invitationControllerRegenerateResponse> => {
+
+  return apiFetcher<invitationControllerRegenerateResponse>(getInvitationControllerRegenerateUrl(organizationId,employeeId),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+export type invitationControllerStatusResponse200 = {
+  data: void
+  status: 200
+}
+
+export type invitationControllerStatusResponseSuccess = (invitationControllerStatusResponse200) & {
+  headers: Headers;
+};
+;
+
+export type invitationControllerStatusResponse = (invitationControllerStatusResponseSuccess)
+
+export const getInvitationControllerStatusUrl = (organizationId: string,
+    employeeId: string,) => {
+
+
+
+
+  return `/api/v1/organizations/${organizationId}/employee-invitations/employee/${employeeId}`
+}
+
+export const invitationControllerStatus = async (organizationId: string,
+    employeeId: string, options?: Parameters<typeof apiFetcher>[1]): Promise<invitationControllerStatusResponse> => {
+
+  return apiFetcher<invitationControllerStatusResponse>(getInvitationControllerStatusUrl(organizationId,employeeId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type invitationControllerRevokeResponse200 = {
+  data: void
+  status: 200
+}
+
+export type invitationControllerRevokeResponseSuccess = (invitationControllerRevokeResponse200) & {
+  headers: Headers;
+};
+;
+
+export type invitationControllerRevokeResponse = (invitationControllerRevokeResponseSuccess)
+
+export const getInvitationControllerRevokeUrl = (organizationId: string,
+    invitationId: string,) => {
+
+
+
+
+  return `/api/v1/organizations/${organizationId}/employee-invitations/${invitationId}/revoke`
+}
+
+export const invitationControllerRevoke = async (organizationId: string,
+    invitationId: string, options?: Parameters<typeof apiFetcher>[1]): Promise<invitationControllerRevokeResponse> => {
+
+  return apiFetcher<invitationControllerRevokeResponse>(getInvitationControllerRevokeUrl(organizationId,invitationId),
+  {
+    ...options,
+    method: 'PATCH'
+
+
+  }
+);}
+
+
+
+export type publicInvitationControllerValidateResponse200 = {
+  data: void
+  status: 200
+}
+
+export type publicInvitationControllerValidateResponseSuccess = (publicInvitationControllerValidateResponse200) & {
+  headers: Headers;
+};
+;
+
+export type publicInvitationControllerValidateResponse = (publicInvitationControllerValidateResponseSuccess)
+
+export const getPublicInvitationControllerValidateUrl = (token: string,) => {
+
+
+
+
+  return `/api/v1/invitations/${token}`
+}
+
+export const publicInvitationControllerValidate = async (token: string, options?: Parameters<typeof apiFetcher>[1]): Promise<publicInvitationControllerValidateResponse> => {
+
+  return apiFetcher<publicInvitationControllerValidateResponse>(getPublicInvitationControllerValidateUrl(token),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type publicInvitationControllerAcceptResponse201 = {
+  data: void
+  status: 201
+}
+
+export type publicInvitationControllerAcceptResponseSuccess = (publicInvitationControllerAcceptResponse201) & {
+  headers: Headers;
+};
+;
+
+export type publicInvitationControllerAcceptResponse = (publicInvitationControllerAcceptResponseSuccess)
+
+export const getPublicInvitationControllerAcceptUrl = (token: string,) => {
+
+
+
+
+  return `/api/v1/invitations/${token}/accept`
+}
+
+export const publicInvitationControllerAccept = async (token: string, options?: Parameters<typeof apiFetcher>[1]): Promise<publicInvitationControllerAcceptResponse> => {
+
+  return apiFetcher<publicInvitationControllerAcceptResponse>(getPublicInvitationControllerAcceptUrl(token),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
