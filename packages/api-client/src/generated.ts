@@ -906,6 +906,41 @@ export const employeeControllerUpdate = async (organizationId: string,
 
 
 
+export type employeeControllerRemoveResponse204 = {
+  data: void
+  status: 204
+}
+
+export type employeeControllerRemoveResponseSuccess = (employeeControllerRemoveResponse204) & {
+  headers: Headers;
+};
+;
+
+export type employeeControllerRemoveResponse = (employeeControllerRemoveResponseSuccess)
+
+export const getEmployeeControllerRemoveUrl = (organizationId: string,
+    employeeId: string,) => {
+
+
+
+
+  return `/api/v1/organizations/${organizationId}/employees/${employeeId}`
+}
+
+export const employeeControllerRemove = async (organizationId: string,
+    employeeId: string, options?: Parameters<typeof apiFetcher>[1]): Promise<employeeControllerRemoveResponse> => {
+
+  return apiFetcher<employeeControllerRemoveResponse>(getEmployeeControllerRemoveUrl(organizationId,employeeId),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
 export type invitationControllerCreateResponse201 = {
   data: InvitationDto
   status: 201

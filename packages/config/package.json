@@ -1,0 +1,7 @@
+{
+  "name": "@naila/config",
+  "private": true,
+  "type": "module",
+  "types": "./src/env.ts",
+  "exports": { ".": "./src/env.ts" }
+}

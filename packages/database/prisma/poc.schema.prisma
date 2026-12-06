@@ -1,0 +1,19 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/poc-client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Tenant {
+  id            String   @id @default(uuid()) @db.Uuid
+  slug          String   @unique @db.VarChar(64)
+  tablePrefix   String   @unique @map("table_prefix") @db.VarChar(32)
+  status        String   @default("provisioning") @db.VarChar(20)
+  schemaVersion Int      @default(0) @map("schema_version")
+  createdAt     DateTime @default(now()) @map("created_at")
+  @@map("poc_tenants")
+}

@@ -1,0 +1,15 @@
+{
+  "name": "@naila/database",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "npm run generate",
+    "generate": "prisma generate --schema prisma/schema.prisma",
+    "migrate:shared": "tsx scripts/apply-shared-migration.ts",
+    "migrate:shared:test": "tsx scripts/apply-shared-migration.ts test",
+    "test": "tsx tests/foundation.integration.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": { "@naila/config": "*", "@prisma/client": "6.19.0" },
+  "devDependencies": { "prisma": "6.19.0", "tsx": "^4.23.15", "typescript": "5.8.2" }
+}

@@ -11,4 +11,5 @@ export interface OrganizationSummaryDto {
   slug: string;
   timezone: string;
   status: string;
+  roleKeys: string[];
 }

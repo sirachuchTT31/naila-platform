@@ -781,6 +781,35 @@
         "tags": [
           "employees"
         ]
+      },
+      "delete": {
+        "operationId": "EmployeeController_remove",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "employeeId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Employee removed from this organization"
+          }
+        },
+        "tags": [
+          "employees"
+        ]
       }
     },
     "/api/v1/organizations/{organizationId}/employee-invitations": {
@@ -1042,6 +1071,12 @@
           },
           "status": {
             "type": "string"
+          },
+          "roleKeys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         },
         "required": [
@@ -1049,7 +1084,8 @@
           "name",
           "slug",
           "timezone",
-          "status"
+          "status",
+          "roleKeys"
         ]
       },
       "DepartmentDto": {
