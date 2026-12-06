@@ -1,21 +1,44 @@
 import "reflect-metadata";
 import { ValidationPipe } from "@nestjs/common";
 import { NestFactory } from "@nestjs/core";
+import { ConfigService } from "@nestjs/config";
 import { NextFunction, Request, Response } from "express";
 import helmet from "helmet";
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
 import { AppModule } from "./app.module";
-import { GlobalExceptionFilter } from "./common/filters/global-exception.filter";
-import { validateEnvironment } from "./config/config";
 import { RequestContextMiddleware } from "./common/middleware/request-context.middleware";
+import { validateApplicationDatabaseUrl, validateEnvironment } from "./config/config";
+import { Logger } from "nestjs-pino";
+import { otpSecret } from "./modules/auth/otp";
+import { applicationBaseUrl } from "./config/application-url";
 
 export async function createApp() {
-  validateEnvironment(process.env);
+  if (process.env.NODE_ENV !== "production" && process.env.DATABASE_URL) {
+    validateApplicationDatabaseUrl(process.env.DATABASE_URL);
+  }
   const app = await NestFactory.create(AppModule, { rawBody: true });
+  const config = app.get(ConfigService);
+  applicationBaseUrl(
+    config.get<string>("APP_URL"),
+    config.get<string>("NODE_ENV") === "production",
+  );
+  app.useLogger(app.get(Logger));
+  validateEnvironment({
+    ...process.env,
+    AUTH_JWT_SECRET: config.get<string>("AUTH_JWT_SECRET"),
+    DATABASE_URL: config.get<string>("DATABASE_URL"),
+    NODE_ENV: config.get<string>("NODE_ENV") ?? process.env.NODE_ENV,
+  });
+  validateApplicationDatabaseUrl(
+    config.getOrThrow<string>("DATABASE_URL"),
+    config.get<string>("NODE_ENV"),
+  );
+  process.env.AUTH_JWT_SECRET ??= config.get<string>("AUTH_JWT_SECRET");
+  process.env.AUTH_OTP_SECRET ??= config.get<string>("AUTH_OTP_SECRET");
+  otpSecret();
   app.use(helmet());
   app.use(new RequestContextMiddleware().use.bind(new RequestContextMiddleware()));
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
-  app.useGlobalFilters(new GlobalExceptionFilter());
   SwaggerModule.setup("api/docs", app, createOpenApiDocument(app));
   const allowedOrigins = (process.env.AUTH_CORS_ORIGINS ?? "http://localhost:3000")
     .split(",")

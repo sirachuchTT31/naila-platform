@@ -22,7 +22,7 @@ import { EmailDto } from "./dto/email.dto";
 import { LoginDto } from "./dto/login.dto";
 import { PasswordChangeDto, ResetPasswordDto } from "./dto/password.dto";
 import { RegisterDto } from "./dto/register.dto";
-import { TokenDto } from "./dto/token.dto";
+import { VerifyEmailDto } from "./dto/token.dto";
 import { ApiResponse } from "@nestjs/swagger";
 
 const refreshCookie = "naila_refresh";
@@ -64,8 +64,8 @@ export class AuthController {
     setRefresh(response, result.refreshToken);
     return { accessToken: result.accessToken };
   }
-  @Post("email/verify") async verify(@Body() body: TokenDto) {
-    await this.auth.verifyEmail(body.token);
+  @Post("email/verify") async verify(@Body() body: VerifyEmailDto) {
+    await this.auth.verifyEmail(body.otp ?? body.token ?? "", body.email);
     return { verified: true };
   }
   @Post("email/resend") @HttpCode(202) async resend(@Body() body: EmailDto) {
