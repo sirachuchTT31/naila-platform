@@ -4,7 +4,8 @@
 - Use S/M/L classification; M/L require approved OpenSpec before implementation. S only non-behavior minor changes. Escalate uncertainty.
 - Never change approved architecture, public API, schema, security or business rules without review. Never implement deferred scope.
 - All business logic and authorization in NestJS. No frontend database access or duplicated business rules.
-- Tenant context verified server-side. Resolve dynamic identifiers exclusively via trusted registry/allowlist; parameterize values. No user-supplied table names.
+- Tenant context verified server-side from authenticated membership. Use shared-schema Prisma models with mandatory organizationId and transaction-local RLS context; parameterize values and never trust client tenant identifiers.
+- The root `.env` is the only local environment source and `DATABASE_URL` is the sole application database variable. Migration/test credentials are explicit operation inputs only; verify database identity and role before use.
 - Preserve atomic leave/ledger/audit operations; post-commit notifications only.
 - No secrets, real employee data, destructive reset, production deployment or main merge without authorization.
 - Use single agent, targeted search, relevant skills and affected tests; required merge/critical tests cannot be skipped.
@@ -12,3 +13,4 @@
 - Report actual tests, changed files, blockers and next steps; never claim unrun tests passed.
 - Keep checkpoint for unfinished changes. Read docs/standards/token-efficiency.md.
 - If source or tool compatibility is missing, report blocker; do not invent or silently install alternatives.
+- Email delivery is backend-owned. Use the centralized Email module contract; SMTP credentials are server-only, Gmail uses an App Password with STARTTLS, tests use a mock provider, and raw tokens/passwords/credentials must never be logged.

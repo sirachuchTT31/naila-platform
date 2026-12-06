@@ -13,11 +13,12 @@
     "test": "turbo run test",
     "typecheck": "turbo run typecheck",
     "format": "prettier --check .",
-    "contracts:export": "npm run build --workspace=@naila/api && node scripts/export-openapi.cjs",
+    "contracts:export": "npm run build --workspace=@naila/api && tsx scripts/export-openapi.ts",
     "api-client:generate": "orval --config orval.config.ts",
-    "api-client:check": "npm run contracts:export && npm run api-client:generate && git diff --exit-code -- packages/contracts/openapi.json packages/api-client/src"
+    "api-client:check": "npm run contracts:export && npm run api-client:generate && node scripts/check-generated-client.cjs"
   },
   "devDependencies": {
+    "@fission-ai/openspec": "2.2.0",
     "@prisma/client": "6.19.0",
     "@types/node": "^24.0.0",
     "@types/react": "^19.3.3",
