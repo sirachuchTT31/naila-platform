@@ -28,13 +28,13 @@ Source: conversation review/available decision summaries; not a verbatim origina
 
 - **DB-ADR-013** — Private object storage + PostgreSQL metadata
 
-- **DB-ADR-014** — Central database package and versioned migrations; dynamic provisioning/migration POC
+- **DB-ADR-014** — Historical central database package and dynamic provisioning/migration POC; superseded for active development by DB-ADR-017
 
-- **DB-ADR-015** — Isolation, transaction, ledger and migration tests
+- **DB-ADR-015** — Isolation, transaction, ledger and migration tests; retained regression evidence, active isolation now uses RLS under DB-ADR-017
 
-- **DB-ADR-016** — Dynamic Table Prefix + Global Tables; supersedes shared tenant table baseline
+- **DB-ADR-016** — Historical Dynamic Table Prefix + Global Tables; superseded for active development by DB-ADR-017
 
 ## Implementation guidance
-Global identity, organizations, memberships, registry and routing; tenant business tables use immutable registry-issued prefix, never company name or request-supplied identifiers. Example org_000001_employees is illustrative. Provision standard tables and constraints before activating tenant; track version, failure and retry. Separate privileged DDL from runtime DML. Prisma static models cannot be assumed to support dynamic table names; POC safe identifier resolution, parameterized values, transactions, migration fan-out, recovery and isolation before core implementation. No production DDL yet.
+Global identity, organizations, memberships and RBAC use native Prisma models. Tenant-owned tables use shared-schema organizationId columns, same-organization constraints and PostgreSQL RLS with transaction-local context. Production access requires least-privilege runtime credentials; runtime roles do not own protected tables, bypass RLS or execute DDL. Dynamic-prefix documents remain historical evidence only.
 Candidate domains/entities (historical logical model, not final physical schema): identity: users, user_identities, organization_memberships, roles, permissions, role_permissions, membership_roles; organization: organizations, departments, employees, employee_invitations; schedule: work_schedules, work_schedule_days, organization_holidays; policy: leave_types, leave_policies, leave_policy_versions, leave_policy_assignments; request: leave_requests, leave_request_segments, leave_approvals, leave_request_history, leave_attachments; balance: leave_accounts, leave_balance_ledger; LINE: line_group_links, line_link_tokens, line_webhook_events, notification_settings, notification_logs; platform: subscription_plans, subscriptions, billing_transactions, audit_logs, platform_admin_assignments. Registry/auth/action entities added conceptually; reconcile names and placement in approved schema change.
 Available = entitlement - reserved - consumed. Reserve pending, approve moves reserved to consumed, reject releases, cancel refunds per policy. Ledger append-only; adjustment/reversal audited. Snapshot policy and schedule. Use integer minutes, date/timestamptz, integer satang, decimal entitlement. Prevent overlaps across leave types; lock employee/account deterministically, retry safe conflicts, atomic transaction. No external API inside transaction. UUID v7, RLS, cross-period rules and physical constraints remain POC/design items.

@@ -7,6 +7,8 @@
 - [x] Repair Nest production emit/start configuration and verify `/health`.
 - [x] Run Backoffice typecheck, lint, build and Playwright tests.
 - [x] Run backend authentication regression: 19 tests passed.
-- [ ] Add full API-backed Playwright journeys for token/email/session lifecycle.
-- [ ] Add generated OpenAPI client and drift validation; no generated-client artifact currently exists.
+- [x] Add isolated API-backed Playwright fixture using the development email adapter and naila_test DDL cleanup.
+- [x] Add Playwright registration, verification, login, refresh, protected access and logout journey.
+- [x] Add generated OpenAPI client and drift validation.
+- [x] Extend Playwright coverage to password recovery, concurrent/cross-tab refresh and expired sessions; 4 API-backed scenarios passed serially against the isolated test environment.
 - [ ] Resolve npm audit findings after owner-approved remediation plan.

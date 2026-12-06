@@ -2,7 +2,7 @@
 
 ## Workspace
 
-- The repository MUST use pnpm workspaces for all `apps/*` and `packages/*` directories.
+- The repository MUST use npm Workspaces for all `apps/*` and `packages/*` directories.
 - The repository MUST expose Turborepo task orchestration for build, dev, lint, test, and typecheck.
 
 ## Scope preservation

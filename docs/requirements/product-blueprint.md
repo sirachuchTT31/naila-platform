@@ -88,6 +88,9 @@ SUB rules: หนึ่ง subscription ต่อองค์กร; นับ a
 - NFR-07 Backup/restore, monitoring, error tracking
 - NFR-08 Responsive UI ภาษาไทยเป็นหลัก; อังกฤษในอนาคต
 - NFR-09 เป้าหมาย UX แจ้งลา 15–30 วินาที; อนุมัติภายใน 10 วินาที
+- NFR-10 Email delivery: ระบบต้องรองรับการยืนยันอีเมลด้วย OTP 6 หลัก อายุ 5 นาที การกู้คืนรหัสผ่าน และคำเชิญพนักงานผ่านผู้ให้บริการอีเมลฝั่ง backend โดยห้ามเปิดเผย token หรือ credential; Gmail SMTP เป็น provider ปัจจุบันและ provider อื่นเป็น planned extension
+- NFR-10a Outbound links: ลิงก์คำเชิญพนักงานและรีเซ็ตรหัสผ่านต้องเป็น URL แบบ absolute ไปยัง Backoffice จาก `APP_URL` ที่เชื่อถือได้; production ต้องใช้ HTTPS และห้ามใช้ request Host หรือ API URL สร้างลิงก์
+- NFR-11 Email security: SMTP ใช้ TLS/STARTTLS, Gmail ใช้ App Password, rate limit และ delivery failure ต้องถูกบันทึกแบบ sanitized; automated test ห้ามส่งอีเมลจริง
 
 ## 9. Delivery phases
 ### Phase 1 — Core Product
@@ -101,6 +104,8 @@ AI natural language request, external HR integration, public API, Teams/Slack
 
 ## 10. Out of scope
 Payroll, attendance, GPS check-in, OT, recruitment, performance evaluation, complex shift scheduling, native mobile application. ไม่สร้าง HR ERP
+
+Email provider implementation is not completed by this product baseline update; the SMTP implementation is planned under `implement-smtp-email-service`.
 
 ## 11. Risks and validation gates
 - LINE OA group limitations, account linking, webhook, push delivery, message quota และต้นทุน: ทำ POC ก่อนกำหนด commercial limits

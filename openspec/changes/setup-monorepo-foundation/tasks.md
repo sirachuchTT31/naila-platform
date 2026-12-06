@@ -1,6 +1,6 @@
 # Tasks: setup-monorepo-foundation
 
-- [x] Add pnpm workspace manifest.
+- [x] Add the npm Workspaces manifest and package-manager metadata.
 - [x] Add private root package manifest and orchestration scripts.
 - [x] Add Turborepo task graph configuration.
 - [x] Record proposal, design, requirements, and implementation constraints.

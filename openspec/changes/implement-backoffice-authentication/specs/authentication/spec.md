@@ -28,3 +28,7 @@ The repository SHALL run Playwright accessibility, keyboard, responsive and scre
 
 - **WHEN** the Playwright suite runs
 - **THEN** it validates 1440x900 and 390x844 login references and reports accessibility violations
+
+### Planned email delivery
+
+Account verification, resend and password-reset email delivery SHALL use the centralized NestJS Email module when `implement-smtp-email-service` is approved. This authentication change retains the mock/development adapter for tests and does not enable real SMTP delivery.

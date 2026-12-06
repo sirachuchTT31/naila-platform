@@ -10,4 +10,4 @@ Provide the Backoffice App Router authentication vertical slice using the existi
 
 ## Deferred
 
-Organization onboarding, RBAC management, employee management, LINE/LIFF integration, database changes and production email delivery remain deferred.
+Organization onboarding, RBAC management, employee management, LINE/LIFF integration, database changes and production email delivery remain deferred. Email delivery is planned under `implement-smtp-email-service`.

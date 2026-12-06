@@ -1,0 +1,10 @@
+{
+  "theme": "Soft Slate Minimal",
+  "fontFamily": { "latin": "Inter", "thai": "Noto Sans Thai" },
+  "fontWeights": [400, 500, 600, 700],
+  "headingScalePx": [30, 24, 20, 16, 14, 13],
+  "body": { "fontSizePx": 14, "lineHeightPx": 24, "weight": 400 },
+  "spacingUnitPx": 4,
+  "sidebar": { "expandedPx": 280, "collapsedPx": 72 },
+  "accessibilityTarget": "WCAG 2.2 AA"
+}

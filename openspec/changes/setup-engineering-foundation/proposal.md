@@ -13,4 +13,4 @@ Provide shared strict TypeScript, formatting/linting, test, E2E, boundary, CI, G
 - Active scope only: LIFF, Backoffice, API, and shared packages.
 - Deferred Portal, Admin, and Worker remain placeholders.
 - No business features, schemas, UI designs, infrastructure, or production secrets.
-- Reuse existing pnpm/Turborepo and governance configuration.
+- Reuse existing npm Workspaces/Turborepo and governance configuration.

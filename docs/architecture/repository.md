@@ -4,7 +4,7 @@ Source: conversation review/available decision summaries; not a verbatim origina
 
 - **REPO-ADR-001** — Single monorepo
 
-- **REPO-ADR-002** — Turborepo + pnpm; deferred directories only
+- **REPO-ADR-002** — historical Turborepo + pnpm decision; the active repository uses npm Workspaces.
 
 - **REPO-ADR-003** — Repository knowledge source of truth
 

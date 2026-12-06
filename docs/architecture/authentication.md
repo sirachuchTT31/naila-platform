@@ -34,3 +34,15 @@ Source: conversation review/available decision summaries; not a verbatim origina
 
 ## Implementation guidance
 Gmail address + local password is not Google OAuth and must never request Google account password. LINE login remains independent. Verified identity linking; never merge by unverified email. Proposed implementation safeguards: Argon2id password hashing, email verification, reset token hashing/expiry, rate limiting, CSRF protection, secure cookies, refresh rotation/reuse detection; finalize in auth spec. Server resolves tenant from verified active membership; never trust client prefix. Role plus resource ownership and assignment; default deny. Separate staff audience/session, MFA and audited time-limited support access before admin launch.
+
+Password policy: 10–128 characters across registration, reset and change flows.
+
+Repeat registration for an unverified email uses the existing OTP resend cooldown and aggregate limits without changing its password or profile. Verified emails receive no registration OTP. Registration gives the same public acknowledgement for all account states, including post-commit mail failure; the UI must not claim delivery. SMTP failures are recorded server-side, and the user can request another code after cooldown.
+
+## Email delivery boundary
+
+Registration verification now issues a six-digit email OTP through the backend EmailModule. The OTP is stored as a keyed HMAC digest, expires after five minutes, and is consumed atomically with identity verification. Existing unexpired verification links remain valid during the transition; password reset and employee invitation links are unchanged. The root `.env` must supply a dedicated server-only `AUTH_OTP_SECRET` of at least 32 bytes. SMTP failures preserve the unverified account so the user can request a new code.
+
+Email verification, verification resend and password-reset messages use the centralized NestJS Email module. Gmail SMTP uses a dedicated account and App Password; it is not Google OAuth and the Gmail account password must never be used. The Email module owns templates, provider selection, failure handling and sanitized logging. Registration and resend commit their verification challenge before SMTP delivery. A failed resend delivery returns a safe error; the unverified account can request another code after the cooldown. The latest committed challenge is authoritative, so a delayed earlier email may contain a code that is no longer valid. Raw verification and reset tokens must never enter logs.
+
+Employee invitation email uses the same service and provider boundary. Invitation validation and acceptance remain owned by the Employee Invitation module and NestJS authentication; the Backoffice never sends email directly. Provider replacement, custom domains and transactional email services are future options and are not implemented by this decision.

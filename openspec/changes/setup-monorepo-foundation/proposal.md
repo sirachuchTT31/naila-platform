@@ -6,7 +6,7 @@ Approved for implementation; M-level change.
 
 ## Scope
 
-Establish the pnpm/Turborepo repository foundation, concise hierarchical agent boundaries, and canonical OpenSpec change records.
+Establish the npm Workspaces/Turborepo repository foundation, concise hierarchical agent boundaries, and canonical OpenSpec change records.
 
 ## Constraints
 
